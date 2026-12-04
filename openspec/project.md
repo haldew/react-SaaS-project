@@ -1,24 +1,42 @@
-# 采购协同台项目规格
+# 采购协同台 · 项目规格
 
-## 1. 业务背景
+## 开场：一张采购单怎么走完
 
-一家企业服务公司需要内部**采购协同台**：运营维护员工档案，并由员工发起、跟进采购单。
-金额按整数分存储；采购单有状态流转；系统有两个角色：运营负责人（admin）与审计只读（viewer）。
-没有仪表盘、图表、多租户与真后端。
+周一，运营负责人给在职员工建档；采购员跟采购单（金额以「分」进系统）。单子从草稿提交，再被批准、驳回或取消——不能从终态魔术跳回。审计只读账号可以盯着列表，但改不了任何一行；采购员能管单但不能改员工档案；前后端（含 MSW）都要按矩阵拒绝。  
+这就是本仓库要讲清楚的故事。没有看板图表、没有多租户、没有真数据库进程。
 
-## 2. 角色与权限
+---
 
-| 能力                        | admin | viewer |
-| --------------------------- | ----- | ------ |
-| 登录、查看列表与详情        | ✅    | ✅     |
-| 新建 / 编辑员工与采购单     | ✅    | ❌     |
-| 删除员工与采购单            | ✅    | ❌     |
-| 采购单状态流转              | ✅    | ❌     |
-| 接口层校验（mock 同样生效） | 放行  | 403    |
+## 明确不做
 
-权限必须在接口层（MSW handler）生效；前端隐藏写入口只是体验优化，不是唯一防线。
+仪表盘与图表、Excel 导出、附件、字段级 ACL / 自定义角色、i18n、暗色模式、列表虚拟滚动、富文本、多标签页、真实后端与数据库、`@ant-design/pro-components`、配置驱动 CRUD DSL。
 
-## 3. 领域模型
+---
+
+## 技术约定（实现必须遵守）
+
+- 前端：React 19 + Ant Design 6 + Vite + TanStack Query + Zod 4。
+- 契约：Zod 为唯一来源；MSW handler 按同一契约实现。
+- Mock：默认 `VITE_API_MODE=mock`；`http` 指向真实服务。
+- 金额字段名：`amountCents`（整数分）；日期：ISO 8601 UTC，展示转本地时区。
+
+---
+
+## 角色矩阵
+
+| 能力                     | 运营负责人 admin | 采购员 buyer             | 审计只读 viewer |
+| ------------------------ | ---------------- | ------------------------ | --------------- |
+| 登录、看列表与详情       | ✅               | ✅                       | ✅              |
+| 新建 / 编辑 / 删除员工   | ✅               | ❌                       | ❌              |
+| 新建 / 编辑 / 删除采购单 | ✅               | ✅                       | ❌              |
+| 采购单状态流转           | ✅               | ✅                       | ❌              |
+| 接口层（Mock 同等）      | 放行写操作       | 员工写 403；采购单写放行 | 写操作 403      |
+
+前端隐藏按钮只是体验；**接口层拒绝才是权限真相**。
+
+---
+
+## 实体
 
 ### Employee
 
@@ -45,23 +63,14 @@
 | note                  | string?    | ≤ 200 字                                            |
 | createdAt / updatedAt | ISO string | 服务端生成                                          |
 
-## 4. 业务规则
+---
 
-1. 采购单状态只允许：`draft → submitted`、`submitted → approved|rejected|cancelled`；其余返回 409 `INVALID_TRANSITION`。
-2. `approved` / `rejected` / `cancelled` 为终态，不可再流转。
-3. `approved` 采购单不可删除（409 `PURCHASE_ORDER_APPROVED`），只能保留。
-4. 编辑采购单不允许直接改 status，状态只能走 `POST /purchase-orders/:id/transition`。
-5. 删除员工时，若存在**未取消**（非 `cancelled`）的采购单，返回 409 `EMPLOYEE_HAS_ORDERS`，并给出单数；不级联删除。
-6. 给 `inactive` 员工建单返回 422 `EMPLOYEE_INACTIVE`。
-7. 金额以整数分存储与传输，展示层格式化为元。
+## 不变式（业务规则）
 
-## 5. 非目标
-
-仪表盘与图表、导出 Excel、附件、复杂 RBAC、i18n、暗色模式、列表虚拟滚动、富文本、多标签页、真后端与数据库、ProComponents、CRUD DSL。
-
-## 6. 技术约定
-
-- 前端：React 19 + Ant Design 6 + Vite + TanStack Query + Zod 4。
-- 契约：Zod 为唯一来源，MSW handler 同契约实现。
-- Mock：`VITE_API_MODE=mock` 默认；`http` 模式指向真实服务。
-- 金额：`amountCents`；日期：ISO 8601 UTC 字符串，展示按本地时区。
+1. 合法流转边：`draft → submitted`，`submitted → approved | rejected | cancelled`；其它边 → `409 INVALID_TRANSITION`。
+2. `approved` / `rejected` / `cancelled` 为终态，禁止再流转。
+3. `approved` 采购单不可删除 → `409 PURCHASE_ORDER_APPROVED`。
+4. 编辑载荷不得直接改 `status`；只走 `POST /purchase-orders/:id/transition`。
+5. 删除员工时若存在**未取消**采购单 → `409 EMPLOYEE_HAS_ORDERS`（带单数），不级联删单。
+6. 为 `inactive` 员工建单 → `422 EMPLOYEE_INACTIVE`。
+7. 金额以整数分存储与传输；UI 展示为元。

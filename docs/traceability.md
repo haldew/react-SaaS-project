@@ -1,22 +1,24 @@
-# 需求追溯
+# 规格 ↔ 实现对照
 
-每条规格需求（`openspec/`）都必须能被实现与测试定位。`pnpm run spec:validate` 会检查 ID 是否被测试引用，本表是人工可读版本。
+OpenSpec 里的稳定需求 ID，应能指到代码与测试。机器侧由 `pnpm run spec:validate`（及 verify 中的 `spec` 步）检查「ID 是否被测试引用」；本表给人扫读。
 
-| ID      | 需求                                                    | 实现（现状）                                                                   | 测试（现状）                                                                                                                  |
-| ------- | ------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| EMP-01  | 员工列表关键词/部门/状态筛选 + 分页排序写入 URL         | Mock：`handlers/employees.ts`；URL 写入 UI 待补                                | `http-contract.test.ts`（筛选/分页）；URL 集成测 / e2e 规划中                                                                 |
-| EMP-02  | 员工字段 Zod 校验与 422 字段映射                        | `schema.ts` employee\*；`handlers/employees.ts`；`BoundForm` 422 回填          | `contracts.test.ts`、`http-contract.test.ts`、`BoundForm.test.tsx`                                                            |
-| EMP-03  | 删除员工遇未取消采购单 → 409 `EMPLOYEE_HAS_ORDERS`      | `handlers/employees.ts`                                                        | `http-contract.test.ts`                                                                                                       |
-| PO-01   | 采购单 `amountCents` 整数分；表单元→分                  | `schema.ts`；`handlers/purchase-orders.ts`；`YuanField` / `FenDisplay`         | `contracts.test.ts`、`http-contract.test.ts`、`YuanField.test.tsx`、`text-format.test.ts`                                     |
-| PO-02   | 状态机合法边；approved 不可删 `PURCHASE_ORDER_APPROVED` | `handlers/purchase-orders.ts` transition / delete                              | `http-contract.test.ts`；UI 动作测规划中                                                                                      |
-| AUTH-01 | 登录、会话保持与 401 失效                               | `modules/auth/*`、`app/guard.tsx`、`app/session.ts`、`kit/http/request.ts` | `session.test.ts`、`hooks.test.tsx`、`login.test.tsx`、`guard.test.tsx`、`request.test.ts`、`http-contract.test.ts`；e2e 规划 |
-| AUTH-02 | viewer 只读（隐藏写入口 + 写接口 403）                  | `useCanWrite` + 占位页裁剪；`RequireRole`；Mock 写接口 403                     | `employees.test.tsx`、`purchase-orders.test.tsx`、`guard.test.tsx`、`http-contract.test.ts`                                   |
-| AUTH-03 | 403 不打断会话                                          | `client` forbidden handler + `ForbiddenToastBridge`（toast 不清会话）          | `request.test.ts`、`requirements.trace.test.ts`、`http-contract.test.ts`                                                      |
+标注「待补」表示契约/Mock 或共享 UI 已有，页面集成仍可能缺失——以测试文件是否存在为准，勿把规划中的 e2e 写成已覆盖。
 
-## 活跃 change
+| ID      | 要保证的行为                                   | 实现落点                                                  | 测试落点                                                                                  |
+| ------- | ---------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| EMP-01  | 员工列表：关键词/部门/状态 + 分页排序进 URL    | Mock `handlers/employees.ts`；URL UI 待补                 | `http-contract.test.ts`；URL 集成测待补                                                   |
+| EMP-02  | 员工字段 Zod + 422 映射                        | `contracts.ts`、employees handler、`BoundForm`            | `contracts.test.ts`、`http-contract.test.ts`、`BoundForm.test.tsx`                        |
+| EMP-03  | 有未取消采购单时删员工 → `EMPLOYEE_HAS_ORDERS` | `handlers/employees.ts`                                   | `http-contract.test.ts`                                                                   |
+| PO-01   | `amountCents`；表单元↔分                       | schema、purchase-orders handler、`YuanField`/`FenDisplay` | `contracts.test.ts`、`http-contract.test.ts`、`YuanField.test.tsx`、`text-format.test.ts` |
+| PO-02   | 合法状态边；`approved` 不可删                  | purchase-orders transition/delete                         | `http-contract.test.ts`；UI 动作测待补                                                    |
+| AUTH-01 | 登录、会话、401 失效                           | auth module、`guard`/`session`、`client`                 | session/hooks/login/guard/client/contract 等；e2e 未接                                    |
+| AUTH-02 | viewer 只读（UI 裁剪 + 写接口 403）            | `useCanWrite`、`RequireRole`、Mock 403                    | 占位页测、`guard.test.tsx`、`http-contract.test.ts`                                       |
+| AUTH-03 | 403 不清会话                                   | request forbidden 处理 + toast bridge                     | `request.test.ts`、`requirements.trace.test.ts`、`http-contract.test.ts`                  |
 
-| Change                    | 能力            | 状态                                         |
-| ------------------------- | --------------- | -------------------------------------------- |
-| `001-employee-crud`       | employees       | 进行中（契约+Mock 已落地）                   |
-| `002-purchase-order-crud` | purchase-orders | 进行中（契约+Mock 已落地）                   |
-| `003-rbac-readonly`       | auth            | 进行中（会话/守卫/只读裁剪已落地；e2e 规划） |
+## 进行中的 change
+
+| Change                    | 域              | 备注                                    |
+| ------------------------- | --------------- | --------------------------------------- |
+| `001-employee-crud`       | employees       | 契约 + Mock 已有，页面待齐              |
+| `002-purchase-order-crud` | purchase-orders | 同上                                    |
+| `003-rbac-readonly`       | auth            | 会话/守卫/只读裁剪已有；浏览器 e2e 未接 |

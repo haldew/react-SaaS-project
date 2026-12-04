@@ -1,83 +1,72 @@
-# 04 Harness 体系
+# 04 工程约束与反馈回路
 
-> **状态：设计 + 部分已落地。** Bootstrap（Vite、boundaries、Zod/MSW 骨架、`pnpm verify`、CI）已提交。本文区分「设计目标」与「当前实现」；命令以 [AGENTS.md](../../AGENTS.md) 与 [`scripts/verify.mjs`](../../scripts/verify.mjs) 为准。标「规划」的项尚未接入。
+> 以仓库里**实际能跑的东西**为准：命令见 [AGENTS.md](../../AGENTS.md) 与 [`scripts/verify.mjs`](../../scripts/verify.mjs)。下文区分已接通与未接通。
 
-## 0. 定义
+## 脚手架 vs 持续约束
 
-> **脚手架**：一次性生成目录与样板。
-> **Harness**：让 AI 与人**持续**产出正确代码的上下文、约束、反馈、流程与过程证据。
+一次性生成目录叫脚手架。  
+让人和 AI 在改采购单、员工字段时**持续**被同一套上下文、静态检查、测试与流程拦住——才是本文件要描述的回路。
 
-可检验标准：新人/新会话只读仓库，能否在约 30 分钟内安全加字段或同类模块，且改错被自动拦住。
+可检验问题：新会话只读本仓库，能否在约半小时内安全加字段或同类模块，并且改错会被自动发现？
 
-## 0.5 四篮交付物
+## 交付物怎么验
 
-| 篮子       | 产物                                                         | 当前状态                                 |
-| ---------- | ------------------------------------------------------------ | ---------------------------------------- |
-| **可执行** | `pnpm verify`、CI、`pnpm dev`（mock）                        | **已落地**；e2e / `spec:validate` 为规划 |
-| **可阅读** | `AGENTS.md`、`.claude/commands/`、`docs/rules.md`、ADR、plan | **本提交落地**；OpenSpec 规划            |
-| **可复用** | 分层目录、后续 PagedTable/BoundForm、command 模板            | 目录与边界已有；共享 UI 待 feat(ui)      |
-| **可验证** | git log 粒度、CI、后续 iteration-log、契约覆盖数字           | 提交节奏已开始；度量随模块补齐           |
+| 验法               | 对应产物                                                                  | 现状                          |
+| ------------------ | ------------------------------------------------------------------------- | ----------------------------- |
+| 当场跑通           | `pnpm run verify`、`pnpm run dev`（mock）、CI                             | 已接通；**无** Playwright e2e |
+| 十分钟读懂约定     | `AGENTS.md`、`docs/rules.md`、`.claude/commands/`、ADR、plan、`openspec/` | 已落盘                        |
+| 问「加模块要改哪」 | 分层目录、`kit/ui`、command 模板                                       | 目录与边界已有；CRUD 页仍在补 |
+| 用事实核对过程     | git 粒度、CI、`docs/traceability.md`、契约测试                            | 随模块推进补数字              |
 
-### 一眼减分
+减分信号：空壳目录却无可跑命令；文档只有形容词；靠 `eslint-disable` / `any` 过关；测试不盖错误码；演示时手改 mock 造效果。
 
-- 空 `harness/` 目录却无一条可跑命令；
-- 文档只有形容词、没有具体路径与命令；
-- 满屏 `eslint-disable` / `any`；
-- 测试只盖工具函数、不盖错误分支；
-- 演示时手改 mock 数据「制造」效果。
+## 回路分层（简表）
 
-## 1. 六层
+| 层     | 采购台里落在哪                               | 状态           |
+| ------ | -------------------------------------------- | -------------- |
+| 上下文 | AGENTS、rules、plan、ADR、openspec           | 已有           |
+| 约束   | TS strict、layers、禁组件 `fetch`、Prettier  | 已有           |
+| 反馈   | `pnpm run verify`（含 Vitest 与 `spec`）     | 已有；e2e 未接 |
+| 流程   | 四个 slash command；OpenSpec change          | 已有           |
+| 证据   | git、ADR、CI、追溯表                         | 进行中         |
+| 度量   | verify 耗时、端点/需求覆盖、第三模块接入成本 | 随迭代更新     |
 
-| 层     | 产出物                                           | 当前                  |
-| ------ | ------------------------------------------------ | --------------------- |
-| 上下文 | AGENTS、rules、plan、ADR、（规划）openspec       | 文档本批落地          |
-| 约束   | TS strict、ESLint boundaries、禁 fetch、Prettier | **已落地**            |
-| 反馈   | `pnpm verify`、Vitest；（规划）Playwright、spec  | verify **已落地**     |
-| 流程   | 4 个 slash command；（规划）OpenSpec opsx        | commands **本批落地** |
-| 证据   | git log、ADR、CI；（规划）iteration-log          | 进行中                |
-| 度量   | verify 耗时、端点覆盖、第三模块成本              | 随迭代更新            |
+## Slash 与规格的分工
 
-## 2. AGENTS 落盘说明
+`.claude/commands/` 的 `change` / `new-module` / `review` / `fix-ci` 约束「代码怎么写完」。  
+OpenSpec change 约束「做什么、验收是什么」。二者互补，不互相替代。
 
-完整正文见仓库根目录 [AGENTS.md](../../AGENTS.md)（已按员工 + 采购单改写，含 Must/Never、7 步配方、DoD、陷阱）。勿再维护一份过期「草案副本」；改约定只改 AGENTS.md。
-
-## 3. Slash commands
-
-`.claude/commands/`：`change` / `new-module` / `review` / `fix-ci`。  
-opsx（OpenSpec）管「做什么」；这四个管「代码写成什么样」。OpenSpec 引入前，`/change` 仍可按 scope 文档产出 proposal/tasks 草稿。
-
-## 4. `pnpm verify`（已实现）
-
-实际步骤（[`scripts/verify.mjs`](../../scripts/verify.mjs)）：
+## `pnpm run verify` 步骤
 
 1. `format` — prettier --check
 2. `lint` — eslint --max-warnings=0
 3. `layers` — `scripts/check-layers.mjs`
 4. `typecheck` / `typecheck:node`
 5. `test` — vitest run
-6. `build` — vite build
+6. `spec` — `scripts/check-spec.mjs --strict`（OpenSpec + 需求 ID 追溯）
+7. `build` — vite build
 
-设计要点：快速失败、逐步计时、纯 node 跨平台。
+设计：快速失败、逐步计时、纯 node 以便跨平台。
 
-**规划接入（勿宣称已 shipping）**：`spec:validate`（OpenSpec）、契约覆盖脚本、Playwright e2e。
+**尚未接入、文档不要写成已有**：Playwright、独立 `db:reset`、OpenAPI 导出流水线。
 
-## 5. CI
+## CI
 
-`.github/workflows/ci.yml` 跑 `pnpm run verify`。规划：e2e artifact、spec 校验。
+`.github/workflows/ci.yml` 执行 `pnpm run verify`。e2e artifact 仍属规划。
 
-## 6. AI 反模式 → 门禁
+## 典型写错 ↔ 哪道闸
 
-| AI 常见错误          | 拦住它的东西                    |
-| -------------------- | ------------------------------- |
-| 组件里直接 fetch     | ESLint 限制 + boundaries        |
-| 跨 module import    | eslint-plugin-boundaries        |
-| 复制一份表格先跑通   | review 清单 + 复用 ADR          |
-| useEffect 同步 Query | review + 集成测试               |
-| 只写 happy path      | 三态检查 + 错误场景用例         |
-| 改测试让实现通过     | `/fix-ci` 禁止 + review         |
-| 浮点金额             | `amountCents` 命名 + Money 工具 |
-| 一次提交过大         | Conventional Commits + 小切片   |
+| 写错                   | 闸                         |
+| ---------------------- | -------------------------- |
+| 组件内 `fetch`         | ESLint 限制                |
+| 跨 module import      | layers                     |
+| 复制一整份表格         | review + ADR 0003          |
+| `useEffect` 同步 Query | review + 集成测            |
+| 只测 happy path        | 三态与 409/422 用例        |
+| 改断言刷绿             | `/fix-ci` 禁令 + review    |
+| 金额用浮点             | `amountCents` + Money 工具 |
+| 单提交塞进无关重构     | Conventional Commits 纪律  |
 
-## 7. 过程证据（规划模板）
+## 过程记录
 
-后续 `docs/iteration-log.md` 记录：任务、给 AI 的上下文、拦截点、返工耗时。提交纪律：一提交一切片；重构与功能分开。
+需要时用 `docs/iteration-log.md`（若尚未创建则按迭代补）记下：任务、上下文、被哪道闸拦住、返工多久。原则：一切片一提交；重构与功能分开。
