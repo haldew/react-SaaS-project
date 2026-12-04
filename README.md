@@ -10,9 +10,9 @@
 
 ## 状态
 
-已落地：Vite 脚手架、分层边界（ESLint `boundaries`）、Zod 契约骨架、MSW mock 骨架、`pnpm verify` 门禁、AGENTS 与 slash commands、方案文档。
+已落地：Vite 脚手架、分层边界（ESLint `boundaries`）、Zod 契约骨架、MSW mock 骨架、`pnpm verify` 门禁（含 `spec:validate`）、OpenSpec 规格与活跃 change、AGENTS 与 slash commands、方案文档。
 
-业务模块（员工 / 采购单 **CRUD UI**）尚未实现，后续提交补齐。OpenSpec / `spec:validate` 为规划项，尚未接入 verify。
+业务模块（员工 / 采购单 **CRUD UI**）尚未实现，后续提交补齐；需求 ID 目前由 `requirements.trace.test.ts` 占位追溯。
 
 ## 要求
 

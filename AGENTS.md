@@ -9,9 +9,11 @@
 无真实后端：MSW 按 [Zod 契约](./src/kit/http/contracts.ts) 拦截 `/api/*`；`VITE_API_MODE=http` 时可切同契约 HTTP 服务。
 
 - 业务范围：[docs/plan/A-scope.md](./docs/plan/A-scope.md)
+- 业务规则：[openspec/project.md](./openspec/project.md)
 - 架构与复用：[docs/plan/B-layers.md](./docs/plan/B-layers.md)
 - API 契约：[docs/plan/C-http-shapes.md](./docs/plan/C-http-shapes.md)
 - Harness：[docs/plan/D-agent-gates.md](./docs/plan/D-agent-gates.md)
+- 需求追溯：[docs/traceability.md](./docs/traceability.md)
 - 技术选型：[docs/adr/0001-tech-stack.md](./docs/adr/0001-tech-stack.md)
 
 演示账号（mock，种子见 `src/kit/http/mock/seed.ts`）：
@@ -25,16 +27,17 @@
 
 包管理器固定 **pnpm**（见 `package.json` 的 `packageManager`），锁文件为 `pnpm-lock.yaml`。不要混用 npm。
 
-| 命令              | 作用                                                  | 何时跑             |
-| ----------------- | ----------------------------------------------------- | ------------------ |
-| `pnpm run dev`    | 启动（默认 mock）                                     | 开发               |
-| `pnpm run verify` | format + lint + boundaries + typecheck + test + build | **每次提交前必跑** |
-| `pnpm run test`   | Vitest                                                | 改逻辑时           |
-| `pnpm run lint`   | ESLint（含 boundaries、禁组件 `fetch`）               | 改结构时           |
+| 命令                     | 作用                                                            | 何时跑             |
+| ------------------------ | --------------------------------------------------------------- | ------------------ |
+| `pnpm run dev`           | 启动（默认 mock）                                               | 开发               |
+| `pnpm run verify`        | format + lint + boundaries + typecheck + test + spec + build    | **每次提交前必跑** |
+| `pnpm run test`          | Vitest                                                          | 改逻辑时           |
+| `pnpm run lint`          | ESLint（含 boundaries、禁组件 `fetch`）                         | 改结构时           |
+| `pnpm run spec:validate` | `openspec validate --strict` + 需求 ID 追溯（同 `spec:strict`） | 改需求后           |
 
-> **已实现的 verify 步骤**见 [`scripts/verify.mjs`](./scripts/verify.mjs)：`lint` → `layers` → `typecheck` → `typecheck:node` → `format` → `test` → `build`。
+> **已实现的 verify 步骤**见 [`scripts/verify.mjs`](./scripts/verify.mjs)：`lint` → `layers` → `typecheck` → `typecheck:node` → `format` → `test` → `spec` → `build`。
 >
-> **规划中、尚未接入**：`pnpm run spec:validate`（OpenSpec）、e2e / Playwright、独立 `db:reset`。不要把未落地的命令写进「已实现」清单。刷新页面即可重置 mock 种子。
+> **规划中、尚未接入**：e2e / Playwright、独立 `db:reset`。不要把未落地的命令写进「已实现」清单。刷新页面即可重置 mock 种子。
 
 > TypeScript 固定在 6.x：typescript-eslint 尚不支持 TS 7。升级前先确认 lint 能过。
 
@@ -55,7 +58,7 @@ src/shared          ui 封装、api 客户端、mock、lib、config
 docs/adr            决策（为什么）
 docs/plan           设计稿（怎么想）
 .claude/commands    slash 工作流契约
-openspec            （规划）规格与变更
+openspec            规格与变更（做什么）
 ```
 
 ## 4. 硬规则（Must）
@@ -71,7 +74,7 @@ openspec            （规划）规格与变更
 9. 提交用 Conventional Commits，一个提交只做一件事。
 10. 新增依赖须在提交说明写清「为什么现有方案不够」。
 11. 修 bug 必须补一条会失败的测试。
-12. 改了需求后同步 OpenSpec change（引入后）的 `tasks.md` 与 spec delta。
+12. 改了需求后同步 OpenSpec change 的 `tasks.md` 与 spec delta。
 
 ## 5. 禁止（Never）
 
@@ -113,7 +116,7 @@ schema → 失败测试 → handler → 前端类型 → `pnpm run verify`。
 - [ ] 无跨 module import（lint 已保证）
 - [ ] 键盘可完成主要操作，焦点可见
 - [ ] 改了契约：相关请求/响应测试已覆盖
-- [ ] 改了需求：openspec tasks 已勾选（引入后）
+- [ ] 改了需求：openspec tasks 已勾选、spec delta 已更新
 - [ ] 提交信息符合规范，diff 内无无关改动
 
 ## 9. 已知陷阱

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * 一条命令跑完所有门禁，快速失败，逐步计时。
+ * 可选步骤（spec）在脚本存在时才执行。
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -25,6 +26,9 @@ const steps = [
   ['test', ['vitest', 'run']],
 ]
 
+if (existsSync(join(root, 'scripts', 'check-spec.mjs'))) {
+  steps.push(['spec', ['node', 'scripts/check-spec.mjs', '--strict']])
+}
 steps.push(['build', ['vite', 'build']])
 
 const started = Date.now()
