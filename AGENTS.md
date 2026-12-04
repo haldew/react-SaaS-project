@@ -65,7 +65,7 @@ openspec            规格与变更（做什么）
 
 1. 所有 HTTP 走 `src/kit/http/request.ts`。组件、hook 里出现 `fetch` / `axios` 即错。
 2. 新接口顺序：改 schema → 改 mock handler → 跑契约/相关测试 → 再写 UI。禁止先写 UI 再补契约。
-3. 列表用 `kit/ui/paged-table`；表单用 `kit/ui/bound-form`（组件落地后）。扩展靠加 props，禁止在 feature 里复制一份。
+3. 列表用 `kit/ui/paged-table`；表单用 `kit/ui/bound-form`。扩展靠加 props，禁止在 feature 里复制一份。
 4. 用户可见数据区必须覆盖 loading / empty / error；error 可重试。
 5. 筛选、分页、排序写入 URL；默认值不写入。
 6. 金额一律整数分（`amountCents`）；展示统一工具；禁止业务代码浮点乘除金额。

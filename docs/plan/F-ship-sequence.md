@@ -14,19 +14,20 @@
 | `feat: bootstrap verify pipeline, layers, zod and msw skeleton`   | Vite/React19、门禁、契约/MSW 骨架、占位页 |
 | `fix(auth): use distinct demo accounts for procurement console`   | 采购风味演示账号                          |
 | `docs: harness plan, AGENTS, commands and ADRs`                   | 本批文档（进行中/刚落地）                 |
+| `docs(spec): openspec + check-spec`                               | OpenSpec + `spec:validate`                |
+| `feat(contract): employees and purchase-orders msw handlers…`     | 契约 + MSW handlers + 契约测              |
+| `feat(ui): PagedTable + BoundForm`                                | 三态表格、Zod 表单、金额元↔分、组件测     |
 
 ## 3. 剩余提交（对齐约定节奏）
 
-| 顺序 | 提交主题                                                     | 产出要点                                         |
-| ---- | ------------------------------------------------------------ | ------------------------------------------------ |
-| 1    | `docs(spec): openspec + check-spec`                          | OpenSpec 目录、`spec:validate`、接入 verify 规划 |
-| 2    | `feat(ui): PagedTable + BoundForm`                           | 三态表格、Zod 表单封装、组件测                   |
-| 3    | `feat(auth): …`                                              | 守卫/会话打磨、viewer 入口裁剪（若仍需）         |
-| 4    | `feat(employees): …`                                         | 员工列表/表单/删除 409、URL 状态、集成测         |
-| 5    | `feat(purchase-orders): …`                                   | 采购单列表/金额分/状态流转、集成测               |
-| 6    | `refactor(kit): extract useListQuery after second module` | 第二模块后抽取，回头改员工                       |
-| 7    | `docs: README acceptance + iteration-log`                    | 验收路径、度量、迭代日志                         |
-| 可选 | `test(e2e): …` / `ci: …`                                     | Playwright、产物上传                             |
+| 顺序 | 提交主题                                                     | 产出要点                                 |
+| ---- | ------------------------------------------------------------ | ---------------------------------------- |
+| 1    | `feat(auth): …`                                              | 守卫/会话打磨、viewer 入口裁剪（若仍需） |
+| 2    | `feat(employees): …`                                         | 员工列表/表单/删除 409、URL 状态、集成测 |
+| 3    | `feat(purchase-orders): …`                                   | 采购单列表/金额分/状态流转、集成测       |
+| 4    | `refactor(kit): extract useListQuery after second module` | 第二模块后抽取，回头改员工               |
+| 5    | `docs: README acceptance + iteration-log`                    | 验收路径、度量、迭代日志                 |
+| 可选 | `test(e2e): …` / `ci: …`                                     | Playwright、产物上传                     |
 
 每条提交前 `pnpm run verify` 必须绿；功能与重构分开。
 

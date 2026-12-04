@@ -8,8 +8,8 @@
 
 ## 2. 共享组件
 
-- [ ] 2.1 `PagedTable` 支持三态、工具栏、受控分页与排序，并用组件测试验证
-- [ ] 2.2 `BoundForm` 支持 Zod 提交校验与 422 回填，并用组件测试验证
+- [x] 2.1 `PagedTable` 支持三态、工具栏、受控分页与排序，并用组件测试验证
+- [x] 2.2 `BoundForm` 支持 Zod 提交校验与 422 回填，并用组件测试验证
 - [ ] 2.3 `useQueryState` / QueryToolbar 写入 URL 且默认值不落 query，并用单测验证
 
 ## 3. 页面

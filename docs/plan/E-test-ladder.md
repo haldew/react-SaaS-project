@@ -12,7 +12,7 @@
 | 层   | 覆盖对象                                             | 现状               |
 | ---- | ---------------------------------------------------- | ------------------ |
 | 单元 | Zod schema、错误归一化、金额/日期工具、状态机        | schema/client 起步 |
-| 组件 | PagedTable 三态、BoundForm 422 回填（落地后）        | 待 feat(ui)        |
+| 组件 | PagedTable 三态、BoundForm 422 回填、金额元↔分       | 已落地（feat(ui)） |
 | 集成 | 列表筛选、CRUD、流转、viewer 403（MSW + RTL）        | 待模块提交         |
 | e2e  | 登录、员工/采购单主路径、URL 还原（规划 Playwright） | **未接入**         |
 
@@ -31,7 +31,7 @@
 
 ## 4. 基建约定
 
-- 组件测用带 ConfigProvider + `App` + QueryClient + Router 的 `renderWithProviders`（落地后）。
+- 组件测用带 ConfigProvider + `App` + QueryClient + Router 的 `renderWithProviders`（`src/test/utils.tsx`）。
 - 集成测走真实 `client` + MSW，不 mock `fetch`。
 - e2e（规划）用 role/label，不用脆弱 CSS 选择器；需求 ID 可写进用例标题。
 
