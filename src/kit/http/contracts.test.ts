@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   apiErrorSchema,
+  canWriteEmployees,
+  canWritePurchaseOrders,
   employeeCreateSchema,
   employeeFiltersSchema,
   employeeSchema,
@@ -10,6 +12,7 @@ import {
   purchaseOrderCreateSchema,
   purchaseOrderTransitionBodySchema,
   purchaseOrderUpdateSchema,
+  roleSchema,
 } from './contracts'
 
 describe('employeeCreateSchema', () => {
@@ -110,5 +113,15 @@ describe('通用结构', () => {
   it('health 契约', () => {
     expect(healthSchema.safeParse({ ok: true, service: 'x' }).success).toBe(true)
     expect(healthSchema.safeParse({ ok: false, service: 'x' }).success).toBe(false)
+  })
+
+  it('[AUTH-02] roleSchema 含 buyer；写权限矩阵正确', () => {
+    expect(roleSchema.options).toEqual(['admin', 'buyer', 'viewer'])
+    expect(canWriteEmployees('admin')).toBe(true)
+    expect(canWriteEmployees('buyer')).toBe(false)
+    expect(canWriteEmployees('viewer')).toBe(false)
+    expect(canWritePurchaseOrders('admin')).toBe(true)
+    expect(canWritePurchaseOrders('buyer')).toBe(true)
+    expect(canWritePurchaseOrders('viewer')).toBe(false)
   })
 })

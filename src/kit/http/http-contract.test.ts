@@ -13,11 +13,12 @@ import {
   type PurchaseOrder,
 } from './contracts'
 
-async function loginAs(role: 'admin' | 'viewer'): Promise<void> {
-  const credentials =
-    role === 'admin'
-      ? { email: 'ops.lead@acme-erp.test', password: 'Lead#Ops9x' }
-      : { email: 'audit.ro@acme-erp.test', password: 'Audit#Ro48' }
+async function loginAs(role: 'admin' | 'buyer' | 'viewer'): Promise<void> {
+  const credentials = {
+    admin: { email: 'ops.lead@acme-erp.test', password: 'Lead#Ops9x' },
+    buyer: { email: 'buyer.po@acme-erp.test', password: 'Buyer#Po27x' },
+    viewer: { email: 'audit.ro@acme-erp.test', password: 'Audit#Ro48' },
+  }[role]
   const result = await request('/auth/login', loginResponseSchema, {
     method: 'POST',
     body: credentials,
@@ -126,6 +127,23 @@ describe('员工接口', () => {
         email: 'viewer.emp@example.com',
         department: 'hr',
         title: '观察员',
+        status: 'active',
+      },
+    }).catch((caught: unknown) => caught)
+
+    expect(isApiError(error)).toBe(true)
+    if (isApiError(error)) expect(error.code).toBe('FORBIDDEN')
+  })
+
+  it('[AUTH-02] buyer 写员工返回 403', async () => {
+    await loginAs('buyer')
+    const error = await request('/employees', employeeSchema, {
+      method: 'POST',
+      body: {
+        name: '采购员员工',
+        email: 'buyer.emp@example.com',
+        department: 'ops',
+        title: '采购观察',
         status: 'active',
       },
     }).catch((caught: unknown) => caught)
@@ -264,6 +282,16 @@ describe('采购单接口', () => {
 
     expect(isApiError(error)).toBe(true)
     if (isApiError(error)) expect(error.code).toBe('FORBIDDEN')
+  })
+
+  it('[AUTH-02] buyer 可创建采购单', async () => {
+    await loginAs('buyer')
+    const created = await request('/purchase-orders', purchaseOrderSchema, {
+      method: 'POST',
+      body: { employeeId: 'emp_001', amountCents: 2500 },
+    })
+    expect(created.status).toBe('draft')
+    expect(created.amountCents).toBe(2500)
   })
 })
 

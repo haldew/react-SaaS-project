@@ -179,8 +179,19 @@ export const purchaseOrderTransitionBodySchema = z.object({
 
 /** ---------- 成员与鉴权 ---------- */
 
-export const roleSchema = z.enum(['admin', 'viewer'])
+export const roleSchema = z.enum(['admin', 'buyer', 'viewer'])
 export type Role = z.infer<typeof roleSchema>
+
+/** 员工写：仅运营负责人 */
+export function canWriteEmployees(role: Role | undefined): boolean {
+  return role === 'admin'
+}
+
+/** 采购单写：运营负责人 + 采购员 */
+export function canWritePurchaseOrders(role: Role | undefined): boolean {
+  return role === 'admin' || role === 'buyer'
+}
+
 
 export const memberSchema = z.object({
   id: z.string(),

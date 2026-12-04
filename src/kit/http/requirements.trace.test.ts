@@ -51,9 +51,11 @@ describe('AUTH requirements', () => {
     expect(me.user.role).toBe('admin')
   })
 
-  it('[AUTH-02] 角色模型包含 viewer，写权限仅 admin（写接口 403 见 http-contract.test.ts）', () => {
-    expect(roleSchema.parse('viewer')).toBe('viewer')
+  it('[AUTH-02] 角色模型含 admin/buyer/viewer（矩阵写权限见 http-contract.test.ts）', () => {
     expect(roleSchema.parse('admin')).toBe('admin')
+    expect(roleSchema.parse('buyer')).toBe('buyer')
+    expect(roleSchema.parse('viewer')).toBe('viewer')
+    expect(roleSchema.safeParse('guest').success).toBe(false)
   })
 
   it('[AUTH-03] 403 不触发会话失效回调，token 保留', async () => {

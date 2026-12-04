@@ -20,6 +20,13 @@ export const usersSeed: Array<User & { password: string }> = [
     email: 'audit.ro@acme-erp.test',
     password: 'Audit#Ro48',
   },
+  {
+    id: 'usr_3',
+    name: '采购员',
+    role: 'buyer',
+    email: 'buyer.po@acme-erp.test',
+    password: 'Buyer#Po27x',
+  },
 ]
 
 export const membersSeed: Member[] = usersSeed.map(({ id, name, role }) => ({ id, name, role }))

@@ -1,5 +1,6 @@
 import { http } from 'msw'
 import {
+  canWriteEmployees,
   employeeCreateSchema,
   employeeFiltersSchema,
   employeeOptionsSchema,
@@ -85,7 +86,7 @@ export const employeeHandlers = [
     await mockDelay()
     const user = currentUser(request)
     if (!user) return unauthorized()
-    if (user.role !== 'admin') return forbidden()
+    if (!canWriteEmployees(user.role)) return forbidden()
 
     const parsed = employeeCreateSchema.safeParse(await readJson(request))
     if (!parsed.success) {
@@ -110,7 +111,7 @@ export const employeeHandlers = [
     await mockDelay()
     const user = currentUser(request)
     if (!user) return unauthorized()
-    if (user.role !== 'admin') return forbidden()
+    if (!canWriteEmployees(user.role)) return forbidden()
 
     const db = getDb()
     const index = db.employees.findIndex((item) => item.id === params.id)
@@ -148,7 +149,7 @@ export const employeeHandlers = [
     await mockDelay()
     const user = currentUser(request)
     if (!user) return unauthorized()
-    if (user.role !== 'admin') return forbidden()
+    if (!canWriteEmployees(user.role)) return forbidden()
 
     const db = getDb()
     const index = db.employees.findIndex((item) => item.id === params.id)

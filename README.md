@@ -10,9 +10,9 @@
 
 ## 状态
 
-已落地：Vite 脚手架、分层边界（ESLint `boundaries`）、Zod 契约 + 员工/采购单 MSW handlers、`pnpm verify` 门禁（含 `spec:validate`）、OpenSpec、共享 UI（`PagedTable` / `BoundForm` / 金额元↔分）、AGENTS 与 slash commands、方案文档。
+已落地：Vite 脚手架、分层边界（ESLint `boundaries`）、Zod 契约 + 员工/采购单 MSW handlers、`pnpm verify` 门禁（含 `spec:validate`）、OpenSpec、共享 UI（`PagedTable` / `BoundForm` / 金额元↔分）、鉴权会话恢复 / 角色守卫 / viewer 写入口裁剪、AGENTS 与 slash commands、方案文档。
 
-业务模块（员工 / 采购单 **CRUD 页面**）尚未实现，后续提交补齐。
+业务模块（员工 / 采购单 **CRUD 页面**）尚未实现，后续提交补齐；占位页已按角色隐藏写入口。
 
 ## 要求
 

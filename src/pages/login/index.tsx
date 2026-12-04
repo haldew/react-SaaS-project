@@ -8,6 +8,12 @@ import { useLogin } from '@/modules/auth/hooks'
 
 type LoginValues = Record<string, string>
 
+/** 只允许站内相对路径，避免开放重定向。 */
+function safeRedirect(raw: string | null): string {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) return '/employees'
+  return raw
+}
+
 function zodErrorToFields(error: ZodError): Array<{ name: string; errors: string[] }> {
   const grouped = new Map<string, string[]>()
   for (const issue of error.issues) {
@@ -25,7 +31,7 @@ export default function LoginPage() {
   const [form] = Form.useForm<LoginValues>()
   const [error, setError] = useState<string | null>(null)
 
-  const redirect = params.get('redirect') || '/employees'
+  const redirect = safeRedirect(params.get('redirect'))
 
   async function submit(values: LoginValues): Promise<void> {
     setError(null)
@@ -46,11 +52,13 @@ export default function LoginPage() {
     }
   }
 
-  async function quickLogin(role: 'admin' | 'viewer'): Promise<void> {
-    form.setFieldsValue({
-      email: role === 'admin' ? 'ops.lead@acme-erp.test' : 'audit.ro@acme-erp.test',
-      password: role === 'admin' ? 'Lead#Ops9x' : 'Audit#Ro48',
-    })
+  async function quickLogin(role: 'admin' | 'buyer' | 'viewer'): Promise<void> {
+    const credentials = {
+      admin: { email: 'ops.lead@acme-erp.test', password: 'Lead#Ops9x' },
+      buyer: { email: 'buyer.po@acme-erp.test', password: 'Buyer#Po27x' },
+      viewer: { email: 'audit.ro@acme-erp.test', password: 'Audit#Ro48' },
+    }[role]
+    form.setFieldsValue(credentials)
     await form.submit()
   }
 
@@ -89,6 +97,9 @@ export default function LoginPage() {
         <Space style={{ marginTop: 16, justifyContent: 'center', width: '100%' }}>
           <Button size="small" onClick={() => void quickLogin('admin')}>
             运营负责人
+          </Button>
+          <Button size="small" onClick={() => void quickLogin('buyer')}>
+            采购员
           </Button>
           <Button size="small" onClick={() => void quickLogin('viewer')}>
             审计只读

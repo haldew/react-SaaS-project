@@ -17,16 +17,16 @@
 | `docs(spec): openspec + check-spec`                               | OpenSpec + `spec:validate`                |
 | `feat(contract): employees and purchase-orders msw handlers…`     | 契约 + MSW handlers + 契约测              |
 | `feat(ui): PagedTable + BoundForm`                                | 三态表格、Zod 表单、金额元↔分、组件测     |
+| `feat(auth): session restore, role guard and viewer read-only`    | 会话恢复、RequireRole、viewer 写入口裁剪  |
 
 ## 3. 剩余提交（对齐约定节奏）
 
 | 顺序 | 提交主题                                                     | 产出要点                                 |
 | ---- | ------------------------------------------------------------ | ---------------------------------------- |
-| 1    | `feat(auth): …`                                              | 守卫/会话打磨、viewer 入口裁剪（若仍需） |
-| 2    | `feat(employees): …`                                         | 员工列表/表单/删除 409、URL 状态、集成测 |
-| 3    | `feat(purchase-orders): …`                                   | 采购单列表/金额分/状态流转、集成测       |
-| 4    | `refactor(kit): extract useListQuery after second module` | 第二模块后抽取，回头改员工               |
-| 5    | `docs: README acceptance + iteration-log`                    | 验收路径、度量、迭代日志                 |
+| 1    | `feat(employees): …`                                         | 员工列表/表单/删除 409、URL 状态、集成测 |
+| 2    | `feat(purchase-orders): …`                                   | 采购单列表/金额分/状态流转、集成测       |
+| 3    | `refactor(kit): extract useListQuery after second module` | 第二模块后抽取，回头改员工               |
+| 4    | `docs: README acceptance + iteration-log`                    | 验收路径、度量、迭代日志                 |
 | 可选 | `test(e2e): …` / `ci: …`                                     | Playwright、产物上传                     |
 
 每条提交前 `pnpm run verify` 必须绿；功能与重构分开。

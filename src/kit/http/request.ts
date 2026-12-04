@@ -5,8 +5,10 @@ import { toApiError, type ApiError } from './http-error'
 const TOKEN_KEY = 'saas.token'
 
 type UnauthorizedHandler = (error: ApiError) => void
+type ForbiddenHandler = (error: ApiError) => void
 
 let unauthorizedHandler: UnauthorizedHandler | null = null
+let forbiddenHandler: ForbiddenHandler | null = null
 
 /**
  * 由 app 层注入“会话失效”处理（清 token、清缓存、跳登录并保留 redirect）。
@@ -16,10 +18,18 @@ export function setUnauthorizedHandler(handler: UnauthorizedHandler | null): voi
   unauthorizedHandler = handler
 }
 
+/**
+ * 由 app 层注入 403 提示（toast）；不得清会话或跳转（AUTH-03）。
+ */
+export function setForbiddenHandler(handler: ForbiddenHandler | null): void {
+  forbiddenHandler = handler
+}
+
 function throwResponseError(status: number, body: unknown, path: string): never {
   const error = toApiError(status, body)
   // 登录接口的 401 是“账号密码错误”，不是会话失效。
   if (status === 401 && path !== '/auth/login') unauthorizedHandler?.(error)
+  if (status === 403) forbiddenHandler?.(error)
   throw error
 }
 

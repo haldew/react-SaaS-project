@@ -46,8 +46,20 @@ export function AppLayout() {
         >
           <Space>
             <span>{data?.user.name ?? '未登录'}</span>
-            <Tag color={data?.user.role === 'admin' ? 'blue' : 'default'}>
-              {data?.user.role === 'admin' ? '管理员' : '只读'}
+            <Tag
+              color={
+                data?.user.role === 'admin'
+                  ? 'blue'
+                  : data?.user.role === 'buyer'
+                    ? 'cyan'
+                    : 'default'
+              }
+            >
+              {data?.user.role === 'admin'
+                ? '管理员'
+                : data?.user.role === 'buyer'
+                  ? '采购员'
+                  : '只读'}
             </Tag>
             <Button
               icon={<LogoutOutlined />}

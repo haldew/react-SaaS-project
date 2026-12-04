@@ -1,5 +1,6 @@
 import { http } from 'msw'
 import {
+  canWritePurchaseOrders,
   purchaseOrderCreateSchema,
   purchaseOrderFiltersSchema,
   purchaseOrderPageSchema,
@@ -104,7 +105,7 @@ export const purchaseOrderHandlers = [
     await mockDelay()
     const user = currentUser(request)
     if (!user) return unauthorized()
-    if (user.role !== 'admin') return forbidden()
+    if (!canWritePurchaseOrders(user.role)) return forbidden()
 
     const parsed = purchaseOrderCreateSchema.safeParse(await readJson(request))
     if (!parsed.success) {
@@ -146,7 +147,7 @@ export const purchaseOrderHandlers = [
     await mockDelay()
     const user = currentUser(request)
     if (!user) return unauthorized()
-    if (user.role !== 'admin') return forbidden()
+    if (!canWritePurchaseOrders(user.role)) return forbidden()
 
     const db = getDb()
     const index = db.purchaseOrders.findIndex((item) => item.id === params.id)
@@ -198,7 +199,7 @@ export const purchaseOrderHandlers = [
     await mockDelay()
     const user = currentUser(request)
     if (!user) return unauthorized()
-    if (user.role !== 'admin') return forbidden()
+    if (!canWritePurchaseOrders(user.role)) return forbidden()
 
     const db = getDb()
     const index = db.purchaseOrders.findIndex((item) => item.id === params.id)
@@ -214,7 +215,7 @@ export const purchaseOrderHandlers = [
     await mockDelay()
     const user = currentUser(request)
     if (!user) return unauthorized()
-    if (user.role !== 'admin') return forbidden()
+    if (!canWritePurchaseOrders(user.role)) return forbidden()
 
     const parsed = purchaseOrderTransitionBodySchema.safeParse(await readJson(request))
     if (!parsed.success) {
