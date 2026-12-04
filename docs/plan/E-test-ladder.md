@@ -1,0 +1,40 @@
+# 05 测试策略
+
+## 1. 原则
+
+1. **测行为**：断言 URL、行数、错误码文案，不断言内部 setState 细节。
+2. **测试是给 AI 的反馈**：写完后手动改坏实现，确认会红。
+3. **不追虚高覆盖率**：优先 schema、client、共享 UI、关键业务规则（EMP-03 / PO-02）。
+4. **同一套 handlers**：Vitest 用 `msw/node`，浏览器用 `msw/browser`。
+
+## 2. 分层
+
+| 层   | 覆盖对象                                             | 现状               |
+| ---- | ---------------------------------------------------- | ------------------ |
+| 单元 | Zod schema、错误归一化、金额/日期工具、状态机        | schema/client 起步 |
+| 组件 | PagedTable 三态、BoundForm 422 回填（落地后）        | 待 feat(ui)        |
+| 集成 | 列表筛选、CRUD、流转、viewer 403（MSW + RTL）        | 待模块提交         |
+| e2e  | 登录、员工/采购单主路径、URL 还原（规划 Playwright） | **未接入**         |
+
+## 3. 优先用例（按规则 ID）
+
+| 规则   | 断言要点                                                |
+| ------ | ------------------------------------------------------- |
+| EMP-01 | 改筛选后 URL 含参数；默认 page/sort 不出现在 query      |
+| EMP-02 | 非法姓名/邮箱 → 字段级错误；422 `fields` 回填到同一字段 |
+| EMP-03 | 有未取消采购单的员工删除 → 409，列表不变                |
+| PO-01  | 提交 body 为分；非法金额进不了 handler                  |
+| PO-02  | 合法流转更新状态；非法边 409；approved 不可删           |
+| Auth   | 正确凭证拿 token；错误密码 401 且不触发「会话失效」回调 |
+
+当前仓库已有：`contracts.test.ts`、`request.test.ts`（含新演示账号登录）。
+
+## 4. 基建约定
+
+- 组件测用带 ConfigProvider + `App` + QueryClient + Router 的 `renderWithProviders`（落地后）。
+- 集成测走真实 `client` + MSW，不 mock `fetch`。
+- e2e（规划）用 role/label，不用脆弱 CSS 选择器；需求 ID 可写进用例标题。
+
+## 5. DoD 相关
+
+新逻辑必须有测试；禁止为过 CI 而删断言。`pnpm run verify` 的 `test` 步失败即阻断提交。

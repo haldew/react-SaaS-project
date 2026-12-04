@@ -66,10 +66,10 @@ export default function LoginPage() {
     >
       <Card style={{ width: 380 }}>
         <Typography.Title level={4} style={{ marginBottom: 4 }}>
-          SaaS 管理后台
+          采购协同台
         </Typography.Title>
         <Typography.Paragraph type="secondary" style={{ marginBottom: 24 }}>
-          演示账号已预填，直接选择角色即可
+          使用预置采购账号快速进入
         </Typography.Paragraph>
 
         {error ? <Alert type="error" showIcon title={error} style={{ marginBottom: 16 }} /> : null}

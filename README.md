@@ -1,15 +1,18 @@
 # react-SaaS-project
 
-员工 + 采购单 SaaS 后台，重点是 harness engineering（约束、反馈、可交接），而非视觉。
+员工 + 采购单 **采购协同台**。重点是 harness engineering（约束、反馈、可交接），而非视觉。
 
+- [AGENTS.md](./AGENTS.md) — AI / 协作者入口
+- [Harness 说明](./docs/plan/D-agent-gates.md)
+- [业务范围](./docs/plan/A-scope.md)
 - [ADR 0001 技术选型](./docs/adr/0001-tech-stack.md)
 - [架构与复用边界](./docs/plan/B-layers.md)
 
 ## 状态
 
-已落地：Vite 脚手架、分层边界（ESLint `boundaries`）、Zod 契约骨架、MSW mock 骨架、`pnpm verify` 门禁。
+已落地：Vite 脚手架、分层边界（ESLint `boundaries`）、Zod 契约骨架、MSW mock 骨架、`pnpm verify` 门禁、AGENTS 与 slash commands、方案文档。
 
-业务模块（员工 / 采购单 CRUD UI）尚未实现，后续提交补齐。
+业务模块（员工 / 采购单 **CRUD UI**）尚未实现，后续提交补齐。OpenSpec / `spec:validate` 为规划项，尚未接入 verify。
 
 ## 要求
 
@@ -67,4 +70,6 @@ src/
   modules/     # auth + employees / purchase-orders 桩
   kit/http/   # client / schema / MSW
   mocks/        # 浏览器 MSW worker 入口
+docs/plan/      # 范围、契约、harness、交付节奏
+.claude/commands/
 ```

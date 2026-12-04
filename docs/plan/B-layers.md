@@ -1,6 +1,6 @@
 # 02 架构与复用边界
 
-> **设计文档**：本文只定分层、目录与状态归属。应用骨架与业务页面在后续提交落地。
+> **设计文档**：本文定分层、目录与状态归属。应用骨架（boundaries / Zod / MSW / verify）已落地；员工与采购单完整业务页仍待后续提交。
 >
 > 版本基线：React 19 · Ant Design 6.x · Vite · TanStack Query v5 · Zod · MSW · Vitest · React Router 7 · pnpm。
 
@@ -69,7 +69,7 @@ src/
   mocks/browser.ts
 ```
 
-不建 `components/` 大杂烩、不建 `utils/` 垃圾桶。文件放哪里由「它认识谁」决定。ESLint `boundaries` 在后续提交固化。
+不建 `components/` 大杂烩、不建 `utils/` 垃圾桶。文件放哪里由「它认识谁」决定。ESLint `boundaries` 与 `scripts/check-layers.mjs` 已固化。
 
 ## 3. 状态归属
 
@@ -99,4 +99,4 @@ src/
 
 ## 5. 后续实现
 
-骨架、契约、MSW、共享组件与业务页面分提交落地；OpenSpec 在 harness 阶段引入。详见 [ADR 0001](../adr/0001-tech-stack.md)。
+共享 UI（PagedTable / BoundForm）、员工与采购单 CRUD、OpenSpec 按 [F-ship-sequence.md](./F-ship-sequence.md) 分提交落地。详见 [ADR 0001](../adr/0001-tech-stack.md)、[ADR 0003](../adr/0003-reuse-boundary.md)。
