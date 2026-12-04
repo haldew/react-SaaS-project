@@ -11,25 +11,25 @@
 
 ## 交付物怎么验
 
-| 验法               | 对应产物                                                                  | 现状                          |
-| ------------------ | ------------------------------------------------------------------------- | ----------------------------- |
-| 当场跑通           | `pnpm run verify`、`pnpm run dev`（mock）、CI                             | 已接通；**无** Playwright e2e |
-| 十分钟读懂约定     | `AGENTS.md`、`docs/rules.md`、`.claude/commands/`、ADR、plan、`openspec/` | 已落盘                        |
-| 问「加模块要改哪」 | 分层目录、`kit/ui`、command 模板                                       | 目录与边界已有；CRUD 页仍在补 |
-| 用事实核对过程     | git 粒度、CI、`docs/traceability.md`、契约测试                            | 随模块推进补数字              |
+| 验法               | 对应产物                                                                  | 现状                           |
+| ------------------ | ------------------------------------------------------------------------- | ------------------------------ |
+| 当场跑通           | `pnpm run verify`、`pnpm run dev`（mock）、CI                             | 已接通；**无** Playwright e2e  |
+| 十分钟读懂约定     | `AGENTS.md`、`docs/rules.md`、`.claude/commands/`、ADR、plan、`openspec/` | 已落盘                         |
+| 问「加模块要改哪」 | 分层目录、`kit/ui`、command 模板                                       | 目录、边界与两模块 CRUD 页已有 |
+| 用事实核对过程     | git 粒度、CI、`docs/traceability.md`、`docs/iteration-log.md`、契约测试   | 已有；数字随 verify 更新       |
 
 减分信号：空壳目录却无可跑命令；文档只有形容词；靠 `eslint-disable` / `any` 过关；测试不盖错误码；演示时手改 mock 造效果。
 
 ## 回路分层（简表）
 
-| 层     | 采购台里落在哪                               | 状态           |
-| ------ | -------------------------------------------- | -------------- |
-| 上下文 | AGENTS、rules、plan、ADR、openspec           | 已有           |
-| 约束   | TS strict、layers、禁组件 `fetch`、Prettier  | 已有           |
-| 反馈   | `pnpm run verify`（含 Vitest 与 `spec`）     | 已有；e2e 未接 |
-| 流程   | 四个 slash command；OpenSpec change          | 已有           |
-| 证据   | git、ADR、CI、追溯表                         | 进行中         |
-| 度量   | verify 耗时、端点/需求覆盖、第三模块接入成本 | 随迭代更新     |
+| 层     | 采购台里落在哪                               | 状态                               |
+| ------ | -------------------------------------------- | ---------------------------------- |
+| 上下文 | AGENTS、rules、plan、ADR、openspec           | 已有                               |
+| 约束   | TS strict、layers、禁组件 `fetch`、Prettier  | 已有                               |
+| 反馈   | `pnpm run verify`（含 Vitest 与 `spec`）     | 已有；e2e 未接                     |
+| 流程   | 四个 slash command；OpenSpec change          | 已有                               |
+| 证据   | git、ADR、CI、追溯表、iteration-log          | 已有                               |
+| 度量   | verify 耗时、端点/需求覆盖、第三模块接入成本 | 快照见 iteration-log；第三模块未开 |
 
 ## Slash 与规格的分工
 
@@ -69,4 +69,4 @@ OpenSpec change 约束「做什么、验收是什么」。二者互补，不互�
 
 ## 过程记录
 
-需要时用 `docs/iteration-log.md`（若尚未创建则按迭代补）记下：任务、上下文、被哪道闸拦住、返工多久。原则：一切片一提交；重构与功能分开。
+过程证据见 [`docs/iteration-log.md`](../iteration-log.md)：真实提交序列、晚抽 `useListQuery`、契约先于页面。原则：一切片一提交；重构与功能分开。
