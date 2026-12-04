@@ -8,7 +8,7 @@
 
 ## 2. 共享与复用
 
-- [ ] 2.1 抽取 `useListQuery`（等本模块落地后单独 commit；本提交 hooks 仍本地）
+- [x] 2.1 抽取 `useListQuery`（等本模块落地后单独 commit；本提交 hooks 仍本地）
 - [x] 2.2 元↔分转换只在统一入口（`YuanField` / `FenDisplay` / `format`），单测覆盖边界
 
 ## 3. 页面

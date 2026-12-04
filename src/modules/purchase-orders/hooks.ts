@@ -1,30 +1,15 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/kit/http/cache-keys'
 import type { PurchaseOrderFilters } from '@/kit/http/contracts'
-import type { PagedTableStatus } from '@/kit/ui/paged-table/PagedTable'
+import { useListQuery } from '@/kit/lib/use-list-query'
 import { purchaseOrdersApi, type TransitionTarget } from './api'
 
-/**
- * 采购单列表编排：查询、翻页占位、三态推导。
- * 本提交保持本地实现；与员工侧对齐后下一 commit 再抽 useListQuery（ADR 0003）。
- */
+/** 采购单列表：委托共享 useListQuery（ADR 0003）。 */
 export function usePurchaseOrderList(filters: PurchaseOrderFilters) {
-  const query = useQuery({
+  return useListQuery({
     queryKey: queryKeys.purchaseOrders.list(filters),
     queryFn: ({ signal }) => purchaseOrdersApi.list(filters, signal),
-    placeholderData: keepPreviousData,
   })
-
-  const rows = query.data?.items ?? []
-  const status: PagedTableStatus = query.isPending
-    ? 'loading'
-    : query.isError
-      ? 'error'
-      : rows.length === 0
-        ? 'empty'
-        : 'success'
-
-  return { query, rows, total: query.data?.total ?? 0, status }
 }
 
 export function usePurchaseOrderMutations() {

@@ -1,30 +1,15 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/kit/http/cache-keys'
 import type { EmployeeFilters } from '@/kit/http/contracts'
-import type { PagedTableStatus } from '@/kit/ui/paged-table/PagedTable'
+import { useListQuery } from '@/kit/lib/use-list-query'
 import { employeesApi } from './api'
 
-/**
- * 员工列表编排：查询、翻页占位、三态推导。
- * 暂不抽到 shared（等采购单第二调用点后再抽 useListQuery，见 ADR 0003）。
- */
+/** 员工列表：委托共享 useListQuery（ADR 0003）。 */
 export function useEmployeeList(filters: EmployeeFilters) {
-  const query = useQuery({
+  return useListQuery({
     queryKey: queryKeys.employees.list(filters),
     queryFn: ({ signal }) => employeesApi.list(filters, signal),
-    placeholderData: keepPreviousData,
   })
-
-  const rows = query.data?.items ?? []
-  const status: PagedTableStatus = query.isPending
-    ? 'loading'
-    : query.isError
-      ? 'error'
-      : rows.length === 0
-        ? 'empty'
-        : 'success'
-
-  return { query, rows, total: query.data?.total ?? 0, status }
 }
 
 export function useEmployee(id: string | undefined) {

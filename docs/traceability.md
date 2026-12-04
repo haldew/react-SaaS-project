@@ -17,8 +17,8 @@ OpenSpec 里的稳定需求 ID，应能指到代码与测试。机器侧由 `pnp
 
 ## 进行中的 change
 
-| Change                    | 域              | 备注                                                     |
-| ------------------------- | --------------- | -------------------------------------------------------- |
-| `001-employee-crud`       | employees       | 列表/表单/删除冲突已齐；e2e 仍规划                       |
-| `002-purchase-order-crud` | purchase-orders | 列表/金额分/状态流转已齐；useListQuery 抽取与 e2e 仍规划 |
-| `003-rbac-readonly`       | auth            | 会话/守卫/只读裁剪已有；浏览器 e2e 未接                  |
+| Change                    | 域              | 备注                                                    |
+| ------------------------- | --------------- | ------------------------------------------------------- |
+| `001-employee-crud`       | employees       | 列表/表单/删除冲突已齐；e2e 仍规划                      |
+| `002-purchase-order-crud` | purchase-orders | 列表/金额分/状态流转已齐；useListQuery 已抽；e2e 仍规划 |
+| `003-rbac-readonly`       | auth            | 会话/守卫/只读裁剪已有；浏览器 e2e 未接                 |
