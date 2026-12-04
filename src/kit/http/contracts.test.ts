@@ -4,10 +4,12 @@ import {
   employeeCreateSchema,
   employeeFiltersSchema,
   employeeSchema,
+  employeeUpdateSchema,
   healthSchema,
   pageSchema,
   purchaseOrderCreateSchema,
   purchaseOrderTransitionBodySchema,
+  purchaseOrderUpdateSchema,
 } from './contracts'
 
 describe('employeeCreateSchema', () => {
@@ -44,11 +46,43 @@ describe('purchaseOrderCreateSchema', () => {
       false,
     )
     expect(purchaseOrderCreateSchema.safeParse({ ...valid, amountCents: 0 }).success).toBe(false)
+    expect(
+      purchaseOrderCreateSchema.safeParse({ ...valid, amountCents: 100_000_001 }).success,
+    ).toBe(false)
+    expect(purchaseOrderCreateSchema.safeParse(valid).success).toBe(true)
   })
 
   it('状态流转只接受约定目标值', () => {
     expect(purchaseOrderTransitionBodySchema.safeParse({ to: 'approved' }).success).toBe(true)
+    expect(purchaseOrderTransitionBodySchema.safeParse({ to: 'submitted' }).success).toBe(true)
     expect(purchaseOrderTransitionBodySchema.safeParse({ to: 'draft' }).success).toBe(false)
+  })
+
+  it('update schema 不含 status，且要求 updatedAt', () => {
+    const result = purchaseOrderUpdateSchema.safeParse({
+      amountCents: 1000,
+      note: '备注',
+      updatedAt: '2026-01-05T08:00:00.000Z',
+      status: 'approved',
+    })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect('status' in result.data).toBe(false)
+    }
+
+    expect(purchaseOrderUpdateSchema.safeParse({ amountCents: 1000 }).success).toBe(false)
+  })
+})
+
+describe('employeeUpdateSchema', () => {
+  it('支持部分字段 + updatedAt 乐观锁', () => {
+    expect(
+      employeeUpdateSchema.safeParse({
+        name: '王芳芳',
+        updatedAt: '2026-01-05T08:00:00.000Z',
+      }).success,
+    ).toBe(true)
+    expect(employeeUpdateSchema.safeParse({ name: '王芳芳' }).success).toBe(false)
   })
 })
 

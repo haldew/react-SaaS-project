@@ -59,6 +59,6 @@
 
 ## 4. 当前实现诚实说明
 
-- **已有**：`contracts.ts` 中员工/采购单/鉴权 Zod；auth + health 的 MSW handler；`client` + 基础测试。
-- **未有**：employees / purchase-orders 的完整 CRUD handler、端点契约全覆盖测试、OpenAPI 导出。
+- **已有**：`contracts.ts` 中员工/采购单/鉴权 Zod（含 update）；auth / health / employees / purchase-orders 的 MSW handler；`http-contract.test.ts` + `routes.test.ts`。
+- **未有**：CRUD UI 页面、OpenAPI 导出。
 - 细节字段以仓库内 `contracts.ts` 为准；本文是端点与错误语义草图。

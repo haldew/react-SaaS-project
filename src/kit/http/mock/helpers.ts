@@ -62,3 +62,11 @@ export async function readJson(request: Request): Promise<unknown> {
     return null
   }
 }
+
+export function nextId(prefix: string, existing: string[]): string {
+  const max = existing.reduce((acc, id) => {
+    const value = Number(id.slice(prefix.length))
+    return Number.isFinite(value) ? Math.max(acc, value) : acc
+  }, 0)
+  return `${prefix}${String(max + 1).padStart(3, '0')}`
+}

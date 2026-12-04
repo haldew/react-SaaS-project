@@ -6,6 +6,8 @@ export type MockDb = {
   purchaseOrders: PurchaseOrder[]
   members: Member[]
   users: Array<User & { password: string }>
+  /** 每个自然日已发出的最大采购单序号；删除后不能回退复用 */
+  purchaseOrderSequences: Record<string, number>
 }
 
 let db: MockDb | null = null
@@ -16,6 +18,7 @@ export function resetDb(): void {
     purchaseOrders: purchaseOrdersSeed,
     members: membersSeed,
     users: usersSeed,
+    purchaseOrderSequences: {},
   })
 }
 

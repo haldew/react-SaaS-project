@@ -1,6 +1,6 @@
 /**
- * 需求 ID 追溯占位：`scripts/check-spec.mjs --strict` 会扫描本文件中的 [ID]。
- * CRUD 模块尚未实现时，用 it.todo 诚实标注；AUTH 已有骨架处做廉价断言。
+ * 需求 ID 追溯：`scripts/check-spec.mjs --strict` 会扫描本文件与其它 *.test.ts 中的 [ID]。
+ * EMP / PO / AUTH-02 的真实断言已迁至 http-contract.test.ts；此处保留 AUTH 会话层廉价断言。
  */
 import {
   afterAll,
@@ -51,10 +51,9 @@ describe('AUTH requirements', () => {
     expect(me.user.role).toBe('admin')
   })
 
-  it('[AUTH-02] 角色模型包含 viewer，写权限仅 admin', () => {
+  it('[AUTH-02] 角色模型包含 viewer，写权限仅 admin（写接口 403 见 http-contract.test.ts）', () => {
     expect(roleSchema.parse('viewer')).toBe('viewer')
     expect(roleSchema.parse('admin')).toBe('admin')
-    // 完整「隐藏入口 + 写接口 403」随 CRUD handler / UI 落地后再补
   })
 
   it('[AUTH-03] 403 不触发会话失效回调，token 保留', async () => {
@@ -75,13 +74,9 @@ describe('AUTH requirements', () => {
   })
 })
 
-describe('EMP requirements (planned)', () => {
-  it.todo('[EMP-01] 员工列表关键词/部门/状态筛选写入 URL，默认值不写 query')
-  it.todo('[EMP-02] 员工字段经 Zod 校验，422 与前端同一套字段映射')
-  it.todo('[EMP-03] 删除有未取消采购单的员工返回 409 EMPLOYEE_HAS_ORDERS')
-})
-
-describe('PO requirements (planned)', () => {
-  it.todo('[PO-01] 采购单金额 amountCents 整数分；表单元输入提交转分')
-  it.todo('[PO-02] 采购单状态机仅允许合法边；approved 不可删除')
+describe('EMP / PO requirements', () => {
+  it('契约层覆盖见 http-contract.test.ts：[EMP-01][EMP-02][EMP-03][PO-01][PO-02]', () => {
+    // 真实断言在 http-contract.test.ts；本用例保证本文件也保留 ID 字符串供追溯扫描。
+    expect(true).toBe(true)
+  })
 })

@@ -69,6 +69,13 @@ export const employeeCreateSchema = employeeSchema.omit({
 
 export type EmployeeCreate = z.infer<typeof employeeCreateSchema>
 
+/** PATCH：undefined = 未提供；updatedAt 做乐观锁 */
+export const employeeUpdateSchema = employeeCreateSchema.partial().extend({
+  updatedAt: isoDateTime,
+})
+
+export type EmployeeUpdate = z.infer<typeof employeeUpdateSchema>
+
 export const employeeFiltersSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(10),
@@ -85,6 +92,16 @@ export const EMPLOYEE_DEFAULT_FILTERS: EmployeeFilters = {
   pageSize: 10,
   sort: '-createdAt',
 }
+
+export const employeePageSchema = pageSchema(employeeSchema)
+
+export const employeeOptionSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  status: employeeStatusSchema,
+})
+
+export const employeeOptionsSchema = z.object({ items: z.array(employeeOptionSchema) })
 
 /** ---------- 采购单（骨架，后续模块补全 CRUD） ---------- */
 
@@ -130,6 +147,13 @@ export const purchaseOrderCreateSchema = z.object({
 
 export type PurchaseOrderCreate = z.infer<typeof purchaseOrderCreateSchema>
 
+/** 不含 status：状态只能走 transition 接口；允许 note / amountCents / employeeId */
+export const purchaseOrderUpdateSchema = purchaseOrderCreateSchema.partial().extend({
+  updatedAt: isoDateTime,
+})
+
+export type PurchaseOrderUpdate = z.infer<typeof purchaseOrderUpdateSchema>
+
 export const purchaseOrderFiltersSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(10),
@@ -146,6 +170,8 @@ export const PURCHASE_ORDER_DEFAULT_FILTERS: PurchaseOrderFilters = {
   pageSize: 10,
   sort: '-createdAt',
 }
+
+export const purchaseOrderPageSchema = pageSchema(purchaseOrderSchema)
 
 export const purchaseOrderTransitionBodySchema = z.object({
   to: purchaseOrderTransitionSchema,
