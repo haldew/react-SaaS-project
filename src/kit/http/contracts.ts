@@ -103,7 +103,7 @@ export const employeeOptionSchema = z.object({
 
 export const employeeOptionsSchema = z.object({ items: z.array(employeeOptionSchema) })
 
-/** ---------- 采购单（骨架，后续模块补全 CRUD） ---------- */
+/** ---------- 采购单 ---------- */
 
 export const purchaseOrderStatusSchema = z.enum([
   'draft',
@@ -191,7 +191,6 @@ export function canWriteEmployees(role: Role | undefined): boolean {
 export function canWritePurchaseOrders(role: Role | undefined): boolean {
   return role === 'admin' || role === 'buyer'
 }
-
 
 export const memberSchema = z.object({
   id: z.string(),
