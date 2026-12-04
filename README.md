@@ -5,4 +5,66 @@
 - [ADR 0001 技术选型](./docs/adr/0001-tech-stack.md)
 - [架构与复用边界](./docs/plan/B-layers.md)
 
-当前仅技术选型文档，应用骨架后续提交。
+## 状态
+
+已落地：Vite 脚手架、分层边界（ESLint `boundaries`）、Zod 契约骨架、MSW mock 骨架、`pnpm verify` 门禁。
+
+业务模块（员工 / 采购单 CRUD UI）尚未实现，后续提交补齐。
+
+## 要求
+
+- Node.js >= 22
+- pnpm >= 12（见 `packageManager`）
+
+路径别名：`@/*` → `src/*`（见 `tsconfig.app.json` / `vite.config.ts`）。
+
+## 安装与开发
+
+```bash
+pnpm install
+pnpm dev
+```
+
+本地默认 `VITE_API_MODE=mock`（见 `.env.development`），浏览器侧由 MSW 拦截 `/api/*`。
+
+演示账号（mock）：
+
+| 角色       | 邮箱                   | 密码       |
+| ---------- | ---------------------- | ---------- |
+| 运营负责人 | ops.lead@acme-erp.test | Lead#Ops9x |
+| 审计只读   | audit.ro@acme-erp.test | Audit#Ro48 |
+
+## 验证
+
+一条命令跑完 format / lint / boundaries / typecheck / test / build：
+
+```bash
+pnpm run verify
+```
+
+CI（`.github/workflows/ci.yml`）同样执行 `pnpm run verify`。
+
+## 环境变量
+
+见 `.env.example`：
+
+- `VITE_API_MODE=mock|http`
+- `VITE_API_BASE_URL`（默认 `/api`）
+- `VITE_MOCK_LATENCY_MS`（仅 mock）
+
+生产默认 `http`（`.env.production`）。需要带 mock 构建时：
+
+```bash
+VITE_API_MODE=mock pnpm run build
+```
+
+## 目录（摘要）
+
+```
+src/
+  app/          # 路由、Provider、布局、守卫
+  pages/        # 登录 + 占位页（员工 / 采购单待实现）
+  modules/     # auth + employees / purchase-orders 桩
+  kit/http/   # client / schema / MSW
+  mocks/        # 浏览器 MSW worker 入口
+```
