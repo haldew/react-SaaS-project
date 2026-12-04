@@ -1,3 +1,8 @@
 # react-SaaS-project
 
-使用 Claude Code / Codex，基于 React 实现一个 SaaS 后台管理系统，并完成项目的 harness engineering
+员工 + 采购单 SaaS 后台，重点是 harness engineering（约束、反馈、可交接），而非视觉。
+
+- [ADR 0001 技术选型](./docs/adr/0001-tech-stack.md)
+- [架构与复用边界](./docs/plan/B-layers.md)
+
+当前仅技术选型文档，应用骨架后续提交。
