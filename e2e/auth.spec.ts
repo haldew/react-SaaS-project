@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test'
 
+test('[AUTH] 未登录访问业务路由跳登录', async ({ page }) => {
+  await page.goto('/employees')
+  await expect(page).toHaveURL(/\/login\?redirect=%2Femployees/)
+  await expect(page.getByRole('button', { name: '运营负责人' })).toBeVisible()
+})
+
 test('[AUTH-01] 运营负责人登录并保持会话', async ({ page }) => {
   await page.goto('/login')
   await page.getByRole('button', { name: '运营负责人' }).click()

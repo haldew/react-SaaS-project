@@ -39,5 +39,5 @@
 - viewer 无写入口且接口 403；
 - `pnpm run verify` 全绿；宣称能力 ≤ 已实现；
 - OpenSpec 三个 change 已 archive；`openspec/specs/` 为生效规格；
-- P0 e2e 可跑（独立于 verify）；
+- P0+P1 e2e 可跑（独立于 verify）；
 - AGENTS 能指导第三模块接入。

@@ -9,12 +9,12 @@
 
 ## 2. 分层
 
-| 层   | 覆盖对象                                              | 现状                                                       |
-| ---- | ----------------------------------------------------- | ---------------------------------------------------------- |
-| 单元 | Zod schema、错误归一化、金额/日期工具、状态机         | schema / client / format 等单测已有                        |
-| 组件 | PagedTable 三态、BoundForm 422 回填、金额元↔分        | 已落地                                                     |
-| 集成 | 列表筛选、CRUD、流转、viewer 403（MSW + RTL）         | `employees.test.tsx` / `purchase-orders.test.tsx` 等已落地 |
-| e2e  | 登录、员工/采购单主路径、URL 还原、权限（Playwright） | `e2e/*.spec.ts`（P0 8 条）已落地；**不在** `verify` 内     |
+| 层   | 覆盖对象                                              | 现状                                                          |
+| ---- | ----------------------------------------------------- | ------------------------------------------------------------- |
+| 单元 | Zod schema、错误归一化、金额/日期工具、状态机         | schema / client / format 等单测已有                           |
+| 组件 | PagedTable 三态、BoundForm 422 回填、金额元↔分        | 已落地                                                        |
+| 集成 | 列表筛选、CRUD、流转、viewer 403（MSW + RTL）         | `employees.test.tsx` / `purchase-orders.test.tsx` 等已落地    |
+| e2e  | 登录、员工/采购单主路径、URL 还原、权限（Playwright） | `e2e/*.spec.ts`（P0+P1 共 12 条）已落地；**不在** `verify` 内 |
 
 ## 3. 优先用例（按规则 ID）
 
@@ -27,7 +27,7 @@
 | PO-02  | 合法流转更新状态；非法边 409；approved 不可删           |
 | Auth   | 正确凭证拿 token；错误密码 401 且不触发「会话失效」回调 |
 
-当前仓库已有契约 / 组件 / 页面集成测，以及 `e2e/` P0；细则见 [traceability.md](../traceability.md)。
+当前仓库已有契约 / 组件 / 页面集成测，以及 `e2e/` P0+P1；细则见 [traceability.md](../traceability.md)。
 
 ## 4. 基建约定
 
