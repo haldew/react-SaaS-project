@@ -20,6 +20,8 @@
 | `feat(purchase-orders): list, amount cents form and status transitions` | 采购单 CRUD + 流转                          |
 | `refactor(kit): extract useListQuery after second module`            | 共享 list hook + 回改员工                   |
 | `docs: simplify README and AGENTS, fold prior doc closeout`             | 入口文档白话重排；验收锚点 + 宣称对齐收口   |
+| `test(e2e): cover auth employees and purchase-order P0 paths`           | Playwright P0；CI 独立跑 e2e                |
+| `docs: archive openspec changes and align stale claims`                 | 001–003 archive；清掉过时「待补」宣称       |
 
 细节与备注见 [iteration-log.md](../iteration-log.md)。
 
@@ -36,4 +38,6 @@
 - 员工 + 采购单 P0 规则（EMP-01..03、PO-01..02）可演示；
 - viewer 无写入口且接口 403；
 - `pnpm run verify` 全绿；宣称能力 ≤ 已实现；
+- OpenSpec 三个 change 已 archive；`openspec/specs/` 为生效规格；
+- P0 e2e 可跑（独立于 verify）；
 - AGENTS 能指导第三模块接入。

@@ -17,8 +17,9 @@
 | `3842206`  | `feat(employees): list filters, drawer form and delete conflict`                 | 员工列表/URL 筛选/抽屉；`EMPLOYEE_HAS_ORDERS` 集成测      |
 | `ce81c9a`  | `feat(purchase-orders): list, amount cents form and status transitions`          | 采购单列表/金额分/流转；hooks 仍本地实现（等第二调用点）  |
 | `5770431`  | `refactor(kit): extract useListQuery after second module`                     | 抽出 `useListQuery`，回改员工；openspec 2.1 勾选          |
-| （前）     | `docs: simplify README and AGENTS, fold prior doc closeout`                      | 入口文档白话重排；验收锚点 + harness 宣称对齐一并收口     |
-| （本提交） | `test(e2e): cover auth employees and purchase-order P0 paths`                    | Playwright P0 8 条；CI 独立跑 e2e + 失败 artifact         |
+| `1151cb6`  | `docs: simplify README and AGENTS, fold prior doc closeout`                      | 入口文档白话重排；验收锚点 + harness 宣称对齐一并收口     |
+| `866035c`  | `test(e2e): cover auth employees and purchase-order P0 paths`                    | Playwright P0 8 条；CI 独立跑 e2e + 失败 artifact         |
+| （本提交） | `docs: archive openspec changes and align stale claims`                          | 001–003 archive；清掉 plan/commands 里过时「待补」宣称    |
 
 可选后续见 [F-ship-sequence.md](./plan/F-ship-sequence.md)：第三模块。
 
@@ -34,12 +35,13 @@
 
 ### 文档与宣称能力
 
-`7249c4f` 之后曾出现「计划语」残留（例如仍写 CRUD 待补）。收口时以代码与 `pnpm run verify` 为准：对齐 plan / AGENTS 宣称，并简化 README / AGENTS 入口文案；不补假能力。
+`7249c4f` 之后曾出现「计划语」残留（例如仍写 CRUD 待补）。收口时以代码与 `pnpm run verify` 为准：对齐 plan / AGENTS 宣称，并简化 README / AGENTS 入口文案；不补假能力。本提交再清一轮 archive 后仍残留的 plan / command 假宣称。
 
 ### 明确未做
 
 - 独立 `db:reset` / OpenAPI 导出
 - 第三业务模块（接入清单在 AGENTS，尚未开 change）
+- 员工 / 采购单独立详情路由
 
 ### Playwright P0
 
@@ -49,5 +51,6 @@
 
 - `pnpm run verify` ≈ 20s
 - Vitest：18 files / 101 tests
-- OpenSpec：3 个进行中 change；规格需求 8 条有测试引用
+- OpenSpec：3 个 change 已 archive；规格需求 8 条有测试引用；生效规格在 `openspec/specs/`
 - MSW：auth / health / employees / purchase-orders（约 16 个 HTTP 形状）
+- e2e：P0 8 条（不进 verify）

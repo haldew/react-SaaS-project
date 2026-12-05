@@ -19,7 +19,7 @@
 
 ## 3. 端点草图
 
-### Auth（骨架已落地）
+### Auth（已落地）
 
 | Method | Path               | 说明                          |
 | ------ | ------------------ | ----------------------------- |
@@ -27,7 +27,7 @@
 | GET    | `/api/auth/me`     | 当前用户                      |
 | POST   | `/api/auth/logout` | 204                           |
 
-### Employees（契约骨架有，CRUD handler/UI 待补）
+### Employees（handler + 列表/抽屉 UI 已落地；无独立详情路由）
 
 | Method | Path                     | 说明                                       |
 | ------ | ------------------------ | ------------------------------------------ |
@@ -38,7 +38,7 @@
 | DELETE | `/api/employees/:id`     | 有未取消采购单 → 409 `EMPLOYEE_HAS_ORDERS` |
 | GET    | `/api/employees/options` | 采购单申请人异步下拉                       |
 
-### Purchase Orders（同上）
+### Purchase Orders（handler + 列表/抽屉 UI 已落地；无独立详情路由）
 
 | Method | Path                                  | 说明                                        |
 | ------ | ------------------------------------- | ------------------------------------------- |
