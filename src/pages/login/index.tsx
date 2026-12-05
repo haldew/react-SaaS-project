@@ -63,38 +63,34 @@ export default function LoginPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: '#f5f5f5',
-      }}
-    >
-      <Card style={{ width: 380 }}>
-        <Typography.Title level={4} style={{ marginBottom: 4 }}>
+    <div className="login-page">
+      <Card className="login-card">
+        <div className="login-card__eyebrow">
+          <span className="login-card__eyebrow-dot" aria-hidden />
+          Internal Admin
+        </div>
+        <Typography.Title level={3} className="login-card__title">
           采购协同台
         </Typography.Title>
-        <Typography.Paragraph type="secondary" style={{ marginBottom: 24 }}>
+        <Typography.Paragraph type="secondary" className="login-card__subtitle">
           使用预置采购账号快速进入
         </Typography.Paragraph>
 
         {error ? <Alert type="error" showIcon title={error} style={{ marginBottom: 16 }} /> : null}
 
-        <Form form={form} layout="vertical" onFinish={submit}>
+        <Form form={form} layout="vertical" requiredMark={false} onFinish={submit}>
           <Form.Item name="email" label="邮箱" initialValue="ops.lead@acme-erp.test">
-            <Input autoComplete="username" />
+            <Input size="large" autoComplete="username" placeholder="name@company.test" />
           </Form.Item>
           <Form.Item name="password" label="密码" initialValue="Lead#Ops9x">
-            <Input.Password autoComplete="current-password" />
+            <Input.Password size="large" autoComplete="current-password" placeholder="密码" />
           </Form.Item>
-          <Button type="primary" htmlType="submit" block loading={login.isPending}>
+          <Button type="primary" htmlType="submit" size="large" block loading={login.isPending}>
             登录
           </Button>
         </Form>
 
-        <Space style={{ marginTop: 16, justifyContent: 'center', width: '100%' }}>
+        <Space className="login-card__quick" size={8} wrap>
           <Button size="small" onClick={() => void quickLogin('admin')}>
             运营负责人
           </Button>

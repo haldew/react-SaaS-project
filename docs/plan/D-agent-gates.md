@@ -15,7 +15,7 @@
 | ------------------ | ------------------------------------------------------------------------- | ------------------------------ |
 | 当场跑通           | `pnpm run verify`、`pnpm run test:e2e`、`pnpm run dev`（mock）、CI        | 已接通；e2e 独立于 verify      |
 | 十分钟读懂约定     | `AGENTS.md`、`docs/rules.md`、`.claude/commands/`、ADR、plan、`openspec/` | 已落盘                         |
-| 问「加模块要改哪」 | 分层目录、`kit/ui`、command 模板                                       | 目录、边界与两模块 CRUD 页已有 |
+| 问「加模块要改哪」 | 分层目录、`kit/ui`、command 模板                                          | 目录、边界与两模块 CRUD 页已有 |
 | 用事实核对过程     | git 粒度、CI、`docs/traceability.md`、`docs/iteration-log.md`、契约测试   | 已有；数字随 verify 更新       |
 
 减分信号：空壳目录却无可跑命令；文档只有形容词；靠 `eslint-disable` / `any` 过关；测试不盖错误码；演示时手改 mock 造效果。
@@ -59,7 +59,7 @@ OpenSpec change 约束「做什么、验收是什么」。二者互补，不互�
 | 写错                   | 闸                         |
 | ---------------------- | -------------------------- |
 | 组件内 `fetch`         | ESLint 限制                |
-| 跨 module import      | layers                     |
+| 跨 module import       | layers                     |
 | 复制一整份表格         | review + ADR 0003          |
 | `useEffect` 同步 Query | review + 集成测            |
 | 只测 happy path        | 三态与 409/422 用例        |

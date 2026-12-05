@@ -84,7 +84,7 @@ export function PagedTable<T extends object>({
   }
 
   return (
-    <div>
+    <div className="app-table-panel">
       {toolbar ? <div style={{ marginBottom: 16 }}>{toolbar}</div> : null}
       <Table<T>
         columns={applySortOrder(columns, sort)}

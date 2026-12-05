@@ -82,13 +82,7 @@ export default tseslint.config(
     },
   },
   {
-    files: [
-      'src/kit/http/request.ts',
-      'src/test/**',
-      'src/mocks/**',
-      'e2e/**',
-      '**/*.config.ts',
-    ],
+    files: ['src/kit/http/request.ts', 'src/test/**', 'src/mocks/**', 'e2e/**', '**/*.config.ts'],
     rules: {
       'no-restricted-globals': 'off',
     },

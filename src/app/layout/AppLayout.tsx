@@ -27,25 +27,18 @@ export function AppLayout() {
   ]
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
-      <Sider theme="light" breakpoint="lg" collapsedWidth={64}>
-        <div style={{ height: 56, display: 'flex', alignItems: 'center', padding: '0 16px' }}>
-          <Typography.Text strong>SaaS Admin</Typography.Text>
+    <Layout className="app-shell">
+      <Sider className="app-sider" theme="light" width={232} breakpoint="lg" collapsedWidth={64}>
+        <div className="app-brand">
+          <span className="app-brand__mark" aria-hidden />
+          <Typography.Text className="app-brand__text">SaaS Admin</Typography.Text>
         </div>
-        <Menu mode="inline" selectedKeys={[selectedKey]} items={items} />
+        <Menu className="app-sider-menu" mode="inline" selectedKeys={[selectedKey]} items={items} />
       </Sider>
       <Layout>
-        <Header
-          style={{
-            background: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            paddingInline: 24,
-          }}
-        >
-          <Space>
-            <span>{data?.user.name ?? '未登录'}</span>
+        <Header className="app-header">
+          <Space size={12}>
+            <span className="app-header__user">{data?.user.name ?? '未登录'}</span>
             <Tag
               color={
                 data?.user.role === 'admin'
@@ -54,6 +47,7 @@ export function AppLayout() {
                     ? 'cyan'
                     : 'default'
               }
+              bordered={false}
             >
               {data?.user.role === 'admin'
                 ? '管理员'
@@ -70,8 +64,10 @@ export function AppLayout() {
             </Button>
           </Space>
         </Header>
-        <Content style={{ padding: 24 }}>
-          <Outlet />
+        <Content className="app-content">
+          <div className="app-page">
+            <Outlet />
+          </div>
         </Content>
       </Layout>
     </Layout>

@@ -11,15 +11,7 @@ export function QueryToolbar({
   extra?: ReactNode
 }) {
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 12,
-        marginBottom: 16,
-      }}
-    >
+    <div className="app-query-toolbar">
       <Space wrap size={12}>
         {children}
       </Space>

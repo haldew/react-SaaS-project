@@ -6,7 +6,7 @@
 
 | 维       | 问什么                                       | 采购台举例                                  |
 | -------- | -------------------------------------------- | ------------------------------------------- |
-| A 边界   | 跨 module？复制表格/表单？                  | employees 是否 import purchase-orders       |
+| A 边界   | 跨 module？复制表格/表单？                   | employees 是否 import purchase-orders       |
 | B 体感   | loading / empty / error 是否齐全且可重试     | 采购单列表失败能否再请求                    |
 | C 错误面 | 401 / 403 / 404 / 409 / 422 是否有可达 UI    | `EMPLOYEE_HAS_ORDERS`、`INVALID_TRANSITION` |
 | D 状态   | 有无 `useEffect` 把 Query 镜像进 local state | —                                           |

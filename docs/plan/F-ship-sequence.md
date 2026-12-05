@@ -18,7 +18,7 @@
 | `docs: reshape agent guide and ADRs for procurement workflows`          | 采购域协作文案重写                          |
 | `feat(employees): list filters, drawer form and delete conflict`        | 员工 CRUD + EMP-03                          |
 | `feat(purchase-orders): list, amount cents form and status transitions` | 采购单 CRUD + 流转                          |
-| `refactor(kit): extract useListQuery after second module`            | 共享 list hook + 回改员工                   |
+| `refactor(kit): extract useListQuery after second module`               | 共享 list hook + 回改员工                   |
 | `docs: simplify README and AGENTS, fold prior doc closeout`             | 入口文档白话重排；验收锚点 + 宣称对齐收口   |
 | `test(e2e): cover auth employees and purchase-order P0 paths`           | Playwright P0；CI 独立跑 e2e                |
 | `docs: archive openspec changes and align stale claims`                 | 001–003 archive；清掉过时「待补」宣称       |
@@ -27,8 +27,8 @@
 
 ## 3. 可选后续
 
-| 主题                 | 产出要点                                     |
-| -------------------- | -------------------------------------------- |
+| 主题                 | 产出要点                                  |
+| -------------------- | ----------------------------------------- |
 | 第三业务模块（可选） | 按 AGENTS 模块接入流水线；尽量不动 `kit/` |
 
 每条提交前 `pnpm run verify` 必须绿；功能与重构分开。
