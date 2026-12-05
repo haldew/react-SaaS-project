@@ -17,9 +17,10 @@
 | `3842206`  | `feat(employees): list filters, drawer form and delete conflict`                 | 员工列表/URL 筛选/抽屉；`EMPLOYEE_HAS_ORDERS` 集成测      |
 | `ce81c9a`  | `feat(purchase-orders): list, amount cents form and status transitions`          | 采购单列表/金额分/流转；hooks 仍本地实现（等第二调用点）  |
 | `5770431`  | `refactor(kit): extract useListQuery after second module`                     | 抽出 `useListQuery`，回改员工；openspec 2.1 勾选          |
-| （本提交） | `docs: simplify README and AGENTS, fold prior doc closeout`                      | 入口文档白话重排；验收锚点 + harness 宣称对齐一并收口     |
+| （前）     | `docs: simplify README and AGENTS, fold prior doc closeout`                      | 入口文档白话重排；验收锚点 + harness 宣称对齐一并收口     |
+| （本提交） | `test(e2e): cover auth employees and purchase-order P0 paths`                    | Playwright P0 8 条；CI 独立跑 e2e + 失败 artifact         |
 
-可选后续见 [F-ship-sequence.md](./plan/F-ship-sequence.md)：e2e / CI artifact、第三模块。
+可选后续见 [F-ship-sequence.md](./plan/F-ship-sequence.md)：第三模块。
 
 ## 过程备注
 
@@ -37,9 +38,12 @@
 
 ### 明确未做
 
-- Playwright e2e（tasks 里仍标规划）
 - 独立 `db:reset` / OpenAPI 导出
 - 第三业务模块（接入清单在 AGENTS，尚未开 change）
+
+### Playwright P0
+
+`e2e/` 覆盖 AUTH-01..03、EMP-01/03/03b、PO-01/02；`pnpm run test:e2e` 独立于 `verify`；CI 安装 Chromium 后跑，失败上传 report。
 
 ## 度量快照（文档收口时）
 

@@ -21,6 +21,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "spec:validate": "node scripts/check-spec.mjs --strict",
     "spec:strict": "node scripts/check-spec.mjs --strict",
     "verify": "node scripts/verify.mjs"
@@ -37,6 +38,7 @@
   },
   "devDependencies": {
     "@fission-ai/openspec": "^1.16.0",
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.8",

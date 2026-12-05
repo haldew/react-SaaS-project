@@ -11,6 +11,8 @@ export default tseslint.config(
       'dist/**',
       'coverage/**',
       'node_modules/**',
+      'playwright-report/**',
+      'test-results/**',
       // MSW 生成的 worker，不手工修改
       'public/mockServiceWorker.js',
     ],
@@ -80,7 +82,13 @@ export default tseslint.config(
     },
   },
   {
-    files: ['src/kit/http/request.ts', 'src/test/**', 'src/mocks/**', '**/*.config.ts'],
+    files: [
+      'src/kit/http/request.ts',
+      'src/test/**',
+      'src/mocks/**',
+      'e2e/**',
+      '**/*.config.ts',
+    ],
     rules: {
       'no-restricted-globals': 'off',
     },

@@ -13,7 +13,7 @@
 
 | 验法               | 对应产物                                                                  | 现状                           |
 | ------------------ | ------------------------------------------------------------------------- | ------------------------------ |
-| 当场跑通           | `pnpm run verify`、`pnpm run dev`（mock）、CI                             | 已接通；**无** Playwright e2e  |
+| 当场跑通           | `pnpm run verify`、`pnpm run test:e2e`、`pnpm run dev`（mock）、CI        | 已接通；e2e 独立于 verify      |
 | 十分钟读懂约定     | `AGENTS.md`、`docs/rules.md`、`.claude/commands/`、ADR、plan、`openspec/` | 已落盘                         |
 | 问「加模块要改哪」 | 分层目录、`kit/ui`、command 模板                                       | 目录、边界与两模块 CRUD 页已有 |
 | 用事实核对过程     | git 粒度、CI、`docs/traceability.md`、`docs/iteration-log.md`、契约测试   | 已有；数字随 verify 更新       |
@@ -22,14 +22,14 @@
 
 ## 回路分层（简表）
 
-| 层     | 采购台里落在哪                               | 状态                               |
-| ------ | -------------------------------------------- | ---------------------------------- |
-| 上下文 | AGENTS、rules、plan、ADR、openspec           | 已有                               |
-| 约束   | TS strict、layers、禁组件 `fetch`、Prettier  | 已有                               |
-| 反馈   | `pnpm run verify`（含 Vitest 与 `spec`）     | 已有；e2e 未接                     |
-| 流程   | 四个 slash command；OpenSpec change          | 已有                               |
-| 证据   | git、ADR、CI、追溯表、iteration-log          | 已有                               |
-| 度量   | verify 耗时、端点/需求覆盖、第三模块接入成本 | 快照见 iteration-log；第三模块未开 |
+| 层     | 采购台里落在哪                                   | 状态                               |
+| ------ | ------------------------------------------------ | ---------------------------------- |
+| 上下文 | AGENTS、rules、plan、ADR、openspec               | 已有                               |
+| 约束   | TS strict、layers、禁组件 `fetch`、Prettier      | 已有                               |
+| 反馈   | `pnpm run verify`（Vitest + `spec`）+ `test:e2e` | 已有；e2e 不进 verify              |
+| 流程   | 四个 slash command；OpenSpec change              | 已有                               |
+| 证据   | git、ADR、CI、追溯表、iteration-log              | 已有                               |
+| 度量   | verify 耗时、端点/需求覆盖、第三模块接入成本     | 快照见 iteration-log；第三模块未开 |
 
 ## Slash 与规格的分工
 
@@ -48,11 +48,11 @@ OpenSpec change 约束「做什么、验收是什么」。二者互补，不互�
 
 设计：快速失败、逐步计时、纯 node 以便跨平台。
 
-**尚未接入、文档不要写成已有**：Playwright、独立 `db:reset`、OpenAPI 导出流水线。
+**尚未接入、文档不要写成已有**：独立 `db:reset`、OpenAPI 导出流水线。
 
 ## CI
 
-`.github/workflows/ci.yml` 执行 `pnpm run verify`。e2e artifact 仍属规划。
+`.github/workflows/ci.yml`：`pnpm run verify` → 安装 Chromium → `pnpm run test:e2e`；失败时上传 `playwright-report/` 与 `test-results/`。
 
 ## 典型写错 ↔ 哪道闸
 

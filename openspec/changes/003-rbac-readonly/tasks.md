@@ -11,5 +11,5 @@
 ## 2. 验证
 
 - [x] 2.1 契约/集成/页面测：AUTH-01、AUTH-02、AUTH-03
-- [ ] 2.2 e2e：登录保持会话与 viewer 只读（规划）
+- [x] 2.2 e2e：登录保持会话、viewer 只读、403 不清会话
 - [x] 2.3 `pnpm run verify` 全绿（含 spec 门禁）
